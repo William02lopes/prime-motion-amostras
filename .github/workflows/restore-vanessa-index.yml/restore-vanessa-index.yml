@@ -1,0 +1,23 @@
+name: Restore Vanessa index
+on:
+  push:
+    paths:
+      - '.github/workflows/restore-vanessa-index.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore index.html from history
+        run: |
+          git config user.name "William02lopes"
+          git config user.email "William02lopes@users.noreply.github.com"
+          git checkout d5e07fb -- amostra-vanessa-de-abreu/index.html
+          git status --short
+          git commit -m "Restore amostra-vanessa-de-abreu/index.html" || echo "nothing to commit"
+          git push
